@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal do Estudante – Acompanhamento acadêmico</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="scripts.js" defer></script>
+</head>
+<body>
+
+  <!-- ===================== CABEÇALHO E MENU ===================== -->
+  <header id="cabecalho">
+    <h1>Portal do Estudante</h1>
+    <p class="subtitulo">Acompanhe seu desempenho e planeje seus estudos</p>
+
+    <nav id="menu" aria-label="Menu principal">
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#disciplinas">Disciplinas</a></li>
+        <li><a href="#desempenho">Desempenho</a></li>
+        <li><a href="#simuladores">Simuladores</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container conteudo">
+
+    <!-- ===================== CONTEÚDO PRINCIPAL ===================== -->
+    <main id="principal">
+
+      <!-- Personalização da página, tema e exibição de informações -->
+      <section id="inicio" class="bloco">
+        <h2>Personalize sua página</h2>
+
+        <form id="formSaudacao">
+          <label for="nomeUsuario">Seu nome</label>
+          <input type="text" id="nomeUsuario" maxlength="40" placeholder="Digite seu nome" autocomplete="off">
+          <div class="botoes">
+            <button type="submit">Cumprimentar</button>
+            <button type="button" id="btnLimparNome" class="secundario">Limpar</button>
+          </div>
+        </form>
+        <div id="resultadoSaudacao" class="resultado" aria-live="polite"></div>
+
+        <div class="botoes">
+          <button type="button" id="btnTema" class="secundario">Ativar tema escuro</button>
+          <button type="button" id="btnInformacoes" class="secundario">Ocultar informações</button>
+        </div>
+      </section>
+
+      <!-- Seção que pode ser exibida ou ocultada pelo botão acima -->
+      <section id="informacoes" class="bloco">
+        <h2>Informações do portal</h2>
+        <p>Este portal reúne as disciplinas, as notas e a frequência do estudante e oferece seis simuladores na área lateral para calcular médias, verificar aprovação, consultar disciplinas e planejar os estudos.</p>
+        <ul>
+          <li>Desempenho: excelente a partir de 9; bom desempenho a partir de 7; regular a partir de 4; insuficiente abaixo de 4.</li>
+          <li>Aprovação: média a partir de 7 (ou aprovação em recuperação), frequência mínima de 75% e matrícula não cancelada.</li>
+          <li>Nos campos numéricos, use vírgula ou ponto para casas decimais.</li>
+        </ul>
+        <p class="dica">Nomes, professores, notas e regras acadêmicas são fictícios e têm finalidade didática.</p>
+      </section>
+
+      <!-- Cartões de conteúdo: disciplinas -->
+      <section id="disciplinas" class="bloco">
+        <h2>Minhas disciplinas</h2>
+        <div class="cartoes">
+
+          <article class="cartao">
+            <img src="imagens/pwf.svg" alt="Ilustração de uma janela de navegador com linhas de código de um lado e o desenho de uma página web do outro">
+            <div class="cartao-texto">
+              <h3>PWF – Desenvolvimento web</h3>
+              <p>Construção de páginas e aplicações web interativas e responsivas.</p>
+              <p><strong>Conteúdos:</strong> HTML semântico, CSS com Flexbox, JavaScript e DOM.</p>
+              <p class="dica">Código para consulta: PWF</p>
+            </div>
+          </article>
+
+          <article class="cartao">
+            <img src="imagens/poo.svg" alt="Ilustração de um diagrama de classes com uma classe principal ligada a duas classes derivadas">
+            <div class="cartao-texto">
+              <h3>POO – Orientação a objetos</h3>
+              <p>Organização de programas em classes, objetos e relações entre eles.</p>
+              <p><strong>Conteúdos:</strong> classes e objetos, encapsulamento, herança e polimorfismo.</p>
+              <p class="dica">Código para consulta: POO</p>
+            </div>
+          </article>
+
+          <article class="cartao">
+            <img src="imagens/banco-dados.svg" alt="Ilustração de um banco de dados em forma de cilindro ligado a uma tabela com linhas e colunas">
+            <div class="cartao-texto">
+              <h3>Banco de Dados – Modelagem e SQL</h3>
+              <p>Projeto de bancos de dados e consultas para armazenar e recuperar informações.</p>
+              <p><strong>Conteúdos:</strong> modelagem, tabelas e relacionamentos, comandos SQL.</p>
+              <p class="dica">Código para consulta: BD</p>
+            </div>
+          </article>
+
+          <article class="cartao">
+            <img src="imagens/eng-software.svg" alt="Ilustração de um quadro kanban com três colunas: a fazer, fazendo e feito">
+            <div class="cartao-texto">
+              <h3>Eng. de Software – Processos</h3>
+              <p>Métodos para planejar, desenvolver e entregar software com qualidade.</p>
+              <p><strong>Conteúdos:</strong> requisitos, metodologias ágeis, testes e versionamento.</p>
+              <p class="dica">Código para consulta: ES</p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Tabela de informações -->
+      <section id="desempenho" class="bloco">
+        <h2>Desempenho acadêmico</h2>
+        <div class="tabela-rolagem">
+          <table>
+            <caption>Nota e frequência por disciplina (dados fictícios)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Disciplina</th>
+                <th scope="col" class="numero">Nota</th>
+                <th scope="col" class="numero">Freq.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">PWF</th><td class="numero">8,5</td><td class="numero">92%</td></tr>
+              <tr><th scope="row">POO</th><td class="numero">7,0</td><td class="numero">90%</td></tr>
+              <tr><th scope="row">Banco de Dados</th><td class="numero">9,0</td><td class="numero">95%</td></tr>
+              <tr><th scope="row">Eng. de Software</th><td class="numero">8,0</td><td class="numero">88%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===================== ÁREA LATERAL: SIMULADORES ===================== -->
+    <aside id="simuladores">
+      <h2>Simuladores</h2>
+      <p class="dica">Preencha os campos e clique no botão de cada simulador. Cada um tem o seu próprio botão Limpar.</p>
+
+      <button type="button" id="btnLimparTudo">Limpar todos os simuladores</button>
+      <p id="mensagemLimpeza" class="dica" aria-live="polite"></p>
+
+      <!-- Funcionalidade 1 -->
+      <section class="simulador">
+        <h3>1 – Calcular média</h3>
+        <form id="formMedia">
+          <label for="nota1">Primeira nota (0 a 10)</label>
+          <input type="text" id="nota1" inputmode="decimal" placeholder="Ex.: 8,0" autocomplete="off">
+          <label for="nota2">Segunda nota (0 a 10)</label>
+          <input type="text" id="nota2" inputmode="decimal" placeholder="Ex.: 9,0" autocomplete="off">
+          <div class="botoes">
+            <button type="submit">Calcular média</button>
+            <button type="button" id="btnLimparMedia" class="secundario">Limpar</button>
+          </div>
+        </form>
+        <div id="resultadoMedia" class="resultado" aria-live="polite"></div>
+      </section>
+
+      <!-- Funcionalidade 2 -->
+      <section class="simulador">
+        <h3>2 – Classificar desempenho</h3>
+        <form id="formDesempenho">
+          <label for="mediaDesempenho">Média (0 a 10)</label>
+          <input type="text" id="mediaDesempenho" inputmode="decimal" placeholder="Ex.: 7,5" autocomplete="off">
+          <div class="botoes">
+            <button type="submit">Classificar</button>
+            <button type="button" id="btnLimparDesempenho" class="secundario">Limpar</button>
+          </div>
+        </form>
+        <div id="resultadoDesempenho" class="resultado" aria-live="polite"></div>
+      </section>
+
+      <!-- Funcionalidade 3 -->
+      <section class="simulador">
+        <h3>3 – Verificar aprovação</h3>
+        <form id="formAprovacao">
+          <label for="mediaAprovacao">Média (0 a 10)</label>
+          <input type="text" id="mediaAprovacao" inputmode="decimal" placeholder="Ex.: 6,5" autocomplete="off">
+          <label for="frequenciaAprovacao">Frequência (0 a 100%)</label>
+          <input type="text" id="frequenciaAprovacao" inputmode="decimal" placeholder="Ex.: 92" autocomplete="off">
+          <div class="campo-checkbox">
+            <input type="checkbox" id="chkRecuperacao">
+            <label for="chkRecuperacao">Aprovado(a) em recuperação</label>
+          </div>
+          <div class="campo-checkbox">
+            <input type="checkbox" id="chkCancelada">
+            <label for="chkCancelada">Matrícula cancelada</label>
+          </div>
+          <div class="botoes">
+            <button type="submit">Verificar situação</button>
+            <button type="button" id="btnLimparAprovacao" class="secundario">Limpar</button>
+          </div>
+        </form>
+        <div id="resultadoAprovacao" class="resultado" aria-live="polite"></div>
+      </section>
+
+      <!-- Funcionalidade 4 -->
+      <section class="simulador">
+        <h3>4 – Consultar disciplina</h3>
+        <form id="formDisciplina">
+          <label for="codigoDisciplina">Código da disciplina</label>
+          <input type="text" id="codigoDisciplina" maxlength="10" placeholder="Ex.: PWF" autocomplete="off">
+          <p class="dica">Códigos disponíveis: PWF, POO, BD e ES.</p>
+          <div class="botoes">
+            <button type="submit">Consultar</button>
+            <button type="button" id="btnLimparDisciplina" class="secundario">Limpar</button>
+          </div>
+        </form>
+        <div id="resultadoDisciplina" class="resultado" aria-live="polite"></div>
+      </section>
+
+      <!-- Funcionalidade 5 -->
+      <section class="simulador">
+        <h3>5 – Cronograma de estudos</h3>
+        <form id="formCronograma">
+          <label for="diasEstudo">Quantidade de dias (1 a 31)</label>
+          <input type="text" id="diasEstudo" inputmode="numeric" placeholder="Ex.: 4" autocomplete="off">
+          <label for="horasDia">Horas de estudo por dia</label>
+          <input type="text" id="horasDia" inputmode="decimal" placeholder="Ex.: 2" autocomplete="off">
+          <div class="botoes">
+            <button type="submit">Gerar cronograma</button>
+            <button type="button" id="btnLimparCronograma" class="secundario">Limpar</button>
+          </div>
+        </form>
+        <div id="resultadoCronograma" class="resultado" aria-live="polite"></div>
+      </section>
+
+      <!-- Funcionalidade 6 -->
+      <section class="simulador">
+        <h3>6 – Meta de estudos</h3>
+        <form id="formMeta">
+          <label for="metaHoras">Meta de estudos (horas)</label>
+          <input type="text" id="metaHoras" inputmode="decimal" placeholder="Ex.: 30" autocomplete="off">
+          <label for="horasSemana">Disponibilidade semanal (horas)</label>
+          <input type="text" id="horasSemana" inputmode="decimal" placeholder="Ex.: 8" autocomplete="off">
+          <div class="botoes">
+            <button type="submit">Calcular semanas</button>
+            <button type="button" id="btnLimparMeta" class="secundario">Limpar</button>
+          </div>
+        </form>
+        <div id="resultadoMeta" class="resultado" aria-live="polite"></div>
+      </section>
+
+    </aside>
+  </div>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer id="rodape">
+    <p><strong>Portal do Estudante</strong> – Trabalho final de Programação para a Web Front-End (PWF)</p>
+    <p>Projeto 6 – Portal de acompanhamento acadêmico • Dados, nomes e regras fictícios, com finalidade didática.</p>
+    <p>Aluno(a): [SEU NOME COMPLETO]</p>
+  </footer>
+
+</body>
+</html>

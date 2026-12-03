@@ -1,0 +1,458 @@
+/* =====================================================================
+   Portal do Estudante – estilos.css
+   Projeto 6 – Portal de acompanhamento acadêmico (PWF)
+   ===================================================================== */
+
+/* ---------- Variáveis (tema claro) ---------- */
+:root {
+  /* Cores */
+  --cor-fundo: #eef2f7;
+  --cor-superficie: #ffffff;
+  --cor-campo: #ffffff;
+  --cor-texto: #1e293b;
+  --cor-texto-suave: #475569;
+  --cor-borda: #cbd5e1;
+  --cor-borda-forte: #64748b;
+  --cor-primaria: #1e3a8a;
+  --cor-sobre-primaria: #ffffff;
+  --cor-botao: #1d4ed8;
+  --cor-botao-hover: #1e3a8a;
+  --cor-zebra: #f1f5f9;
+  --cor-hover-linha: #dbeafe;
+  --cor-foco: #b45309;
+
+  /* Cores dos resultados */
+  --cor-sucesso-fundo: #dcfce7;
+  --cor-sucesso-texto: #14532d;
+  --cor-sucesso-borda: #16a34a;
+  --cor-info-fundo: #dbeafe;
+  --cor-info-texto: #1e3a8a;
+  --cor-info-borda: #2563eb;
+  --cor-aviso-fundo: #fef3c7;
+  --cor-aviso-texto: #78350f;
+  --cor-aviso-borda: #d97706;
+  --cor-erro-fundo: #fee2e2;
+  --cor-erro-texto: #7f1d1d;
+  --cor-erro-borda: #dc2626;
+
+  /* Espaçamentos */
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 16px;
+  --espaco-4: 24px;
+  --espaco-5: 32px;
+
+  /* Outros */
+  --raio: 12px;
+  --raio-pequeno: 8px;
+  --sombra: 0 2px 8px rgba(15, 23, 42, 0.14);
+  --largura-maxima: 1200px;
+}
+
+/* ---------- Variáveis (tema escuro) ---------- */
+body.tema-escuro {
+  --cor-fundo: #0f172a;
+  --cor-superficie: #1e293b;
+  --cor-campo: #0f172a;
+  --cor-texto: #e2e8f0;
+  --cor-texto-suave: #cbd5e1;
+  --cor-borda: #475569;
+  --cor-borda-forte: #94a3b8;
+  --cor-botao: #1d4ed8;
+  --cor-botao-hover: #2563eb;
+  --cor-zebra: #263449;
+  --cor-hover-linha: #334155;
+  --cor-foco: #fbbf24;
+
+  --cor-sucesso-fundo: #14532d;
+  --cor-sucesso-texto: #dcfce7;
+  --cor-sucesso-borda: #4ade80;
+  --cor-info-fundo: #1e3a8a;
+  --cor-info-texto: #dbeafe;
+  --cor-info-borda: #60a5fa;
+  --cor-aviso-fundo: #78350f;
+  --cor-aviso-texto: #fef3c7;
+  --cor-aviso-borda: #fbbf24;
+  --cor-erro-fundo: #7f1d1d;
+  --cor-erro-texto: #fee2e2;
+  --cor-erro-borda: #f87171;
+
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--espaco-3);
+  line-height: 1.25;
+}
+
+p {
+  margin: 0 0 var(--espaco-2);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+/* ---------- Cabeçalho e menu ---------- */
+#cabecalho {
+  padding: var(--espaco-4) var(--espaco-3);
+  text-align: center;
+  color: var(--cor-sobre-primaria);
+  background: var(--cor-primaria);
+}
+
+#cabecalho h1 {
+  margin-bottom: var(--espaco-1);
+  font-size: 2.25rem;
+}
+
+.subtitulo {
+  margin-bottom: var(--espaco-3);
+}
+
+#menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espaco-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#menu a {
+  display: block;
+  padding: var(--espaco-2) var(--espaco-3);
+  color: var(--cor-sobre-primaria);
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--raio-pequeno);
+}
+
+#menu a:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- Leiaute principal (Flexbox) ---------- */
+.container {
+  width: 100%;
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: var(--espaco-4) var(--espaco-3);
+}
+
+.conteudo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espaco-4);
+}
+
+#principal {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#simuladores {
+  flex: none;
+  width: 38%;
+  min-width: 300px;
+  max-width: 440px;
+  padding: var(--espaco-4);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+/* ---------- Blocos e cartões ---------- */
+.bloco {
+  margin-bottom: var(--espaco-4);
+  padding: var(--espaco-4);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.cartoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-3);
+}
+
+.cartao {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.cartao img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.cartao-texto {
+  padding: var(--espaco-3);
+}
+
+.cartao-texto h3 {
+  font-size: 1.1rem;
+}
+
+.dica {
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+.cartao-texto .dica {
+  margin-bottom: 0;
+}
+
+/* ---------- Formulários e botões ---------- */
+.simulador {
+  margin-top: var(--espaco-4);
+  padding-top: var(--espaco-3);
+  border-top: 1px solid var(--cor-borda);
+}
+
+label {
+  display: block;
+  margin-top: var(--espaco-3);
+  font-weight: 600;
+}
+
+input[type="text"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-top: var(--espaco-1);
+  padding: var(--espaco-2) var(--espaco-3);
+  font: inherit;
+  color: var(--cor-texto);
+  background: var(--cor-campo);
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: var(--raio-pequeno);
+}
+
+input::placeholder {
+  color: var(--cor-borda-forte);
+  opacity: 1;
+}
+
+.campo-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  margin-top: var(--espaco-3);
+}
+
+.campo-checkbox label {
+  margin-top: 0;
+  font-weight: 400;
+}
+
+.campo-checkbox input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+  margin-top: var(--espaco-3);
+}
+
+button {
+  padding: var(--espaco-2) var(--espaco-3);
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  background: var(--cor-botao);
+  border: 1px solid transparent;
+  border-radius: var(--raio-pequeno);
+}
+
+button:hover {
+  background: var(--cor-botao-hover);
+}
+
+button.secundario {
+  color: var(--cor-texto);
+  background: transparent;
+  border-color: var(--cor-borda-forte);
+}
+
+button.secundario:hover {
+  background: var(--cor-hover-linha);
+}
+
+/* ---------- Resultados e mensagens ---------- */
+.resultado {
+  margin-top: var(--espaco-3);
+}
+
+.resultado:empty {
+  display: none;
+}
+
+.mensagem {
+  margin: var(--espaco-2) 0 0;
+  padding: var(--espaco-2) var(--espaco-3);
+  border-left: 4px solid;
+  border-radius: var(--raio-pequeno);
+}
+
+.mensagem.sucesso {
+  color: var(--cor-sucesso-texto);
+  background: var(--cor-sucesso-fundo);
+  border-color: var(--cor-sucesso-borda);
+}
+
+.mensagem.info {
+  color: var(--cor-info-texto);
+  background: var(--cor-info-fundo);
+  border-color: var(--cor-info-borda);
+}
+
+.mensagem.aviso {
+  color: var(--cor-aviso-texto);
+  background: var(--cor-aviso-fundo);
+  border-color: var(--cor-aviso-borda);
+}
+
+.mensagem.erro {
+  color: var(--cor-erro-texto);
+  background: var(--cor-erro-fundo);
+  border-color: var(--cor-erro-borda);
+}
+
+.titulo-resultado {
+  margin-bottom: var(--espaco-1);
+  font-weight: 700;
+}
+
+.detalhe {
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Tabelas ---------- */
+.tabela-rolagem {
+  max-height: 320px;
+  margin: var(--espaco-2) 0;
+  overflow: auto;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  padding: var(--espaco-2) var(--espaco-3);
+  font-size: 0.9rem;
+  text-align: left;
+  color: var(--cor-texto-suave);
+}
+
+th,
+td {
+  padding: var(--espaco-2) var(--espaco-3);
+  text-align: left;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  color: var(--cor-sobre-primaria);
+  background: var(--cor-primaria);
+}
+
+th.numero,
+td.numero {
+  text-align: right;
+}
+
+/* Linhas zebradas e destaque ao passar o mouse */
+tbody tr:nth-child(even) {
+  background: var(--cor-zebra);
+}
+
+tbody tr:hover {
+  background: var(--cor-hover-linha);
+}
+
+/* ---------- Rodapé ---------- */
+#rodape {
+  padding: var(--espaco-4) var(--espaco-3);
+  text-align: center;
+  color: var(--cor-sobre-primaria);
+  background: var(--cor-primaria);
+}
+
+#rodape p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Seção oculta pelo botão ---------- */
+.oculto {
+  display: none;
+}
+
+/* ---------- Responsividade (ponto de quebra: 768px) ---------- */
+@media (max-width: 768px) {
+  #cabecalho h1 {
+    font-size: 1.75rem;
+  }
+
+  .conteudo {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  #simuladores {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    padding: var(--espaco-3);
+  }
+
+  .bloco {
+    padding: var(--espaco-3);
+  }
+}
